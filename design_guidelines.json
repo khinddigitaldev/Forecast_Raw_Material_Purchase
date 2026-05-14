@@ -1,0 +1,74 @@
+{
+  "theme": "LIGHT AND DARK",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "typography": {
+    "heading_font": "IBM Plex Sans",
+    "body_font": "IBM Plex Sans",
+    "mono_font": "IBM Plex Mono",
+    "notes": "Use IBM Plex Sans for general UI. Use IBM Plex Mono for all numerical data, tabular data, metric values, SKUs, and tabular headers to reinforce the industrial, technical nature of the app. Never use Inter or Roboto."
+  },
+  "color_palette": {
+    "light": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "border": "#E5E5E5",
+      "text_primary": "#111111",
+      "text_secondary": "#525252",
+      "accent_primary": "#0052FF", 
+      "accent_danger": "#D92D20",
+      "accent_warning": "#F79009",
+      "accent_success": "#12B76A"
+    },
+    "dark": {
+      "background": "#0A0A0A",
+      "surface": "#121212",
+      "border": "#272727",
+      "text_primary": "#F5F5F5",
+      "text_secondary": "#A3A3A3",
+      "accent_primary": "#2F7CFF",
+      "accent_danger": "#F04438",
+      "accent_warning": "#FEC84B",
+      "accent_success": "#32D583"
+    }
+  },
+  "layout_spacing": {
+    "grid": "Bento Control Room (Dense). grid-cols-1 md:grid-cols-4 lg:grid-cols-12. gap-4 or gap-6 for tight widget spacing.",
+    "spacing_scale": "Strict adherence to tailwind scale (p-2, p-4, p-6). Use p-6 inside cards to ensure data doesn't feel cramped despite being dense.",
+    "borders": "1px solid crisp borders (border-border). No soft shadows. For dark mode, use subtle border-white/10.",
+    "radius": "Minimal. rounded-sm or rounded-md (2px to 4px). Avoid rounded-xl or pills unless for specific tags."
+  },
+  "components": {
+    "cards": "Flat background. 1px solid border. NO SHADOWS. Header of the card should be separated by a 1px border-b if containing filters.",
+    "buttons": "Square or rounded-sm. High contrast. Primary button in dark mode: bg-white text-black. Primary in light mode: bg-black text-white.",
+    "tables": "Dense layout. Use Mono font for tabular data. Add subtle hover state (bg-neutral-100 dark:bg-neutral-800) to rows.",
+    "forms": "Inputs with sharp corners, 1px border. Focus state must be a sharp 2px ring in accent color.",
+    "charts": "Recharts. Use sharp lines (monotone), no gradients in area charts. Use solid colors (accent_primary) with 0.1 opacity for fills.",
+    "alerts": "Red/Amber/Green left-border heavy treatment. Solid backgrounds (not pastel) with high contrast text for critical alerts.",
+    "tabs": "Underline style, not pill style. Industrial feel."
+  },
+  "motion": {
+    "interactions": "Snappy. 150ms ease-out. No bouncy spring animations. Tooltips and popovers should appear instantly or with max 100ms fade.",
+    "page_transitions": "None or very subtle fade. Planners need speed, not cinematic sequences."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "weight": "regular or bold for active states. Avoid duotone for this technical interface."
+  },
+  "media_urls": {
+    "login_background": {
+      "url": "https://images.unsplash.com/photo-1717386255773-1e3037c81788?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBtYW51ZmFjdHVyaW5nJTIwcGxhbnR8ZW58MHx8fHwxNzc4NzI3MjUwfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Industrial manufacturing plant. Use heavily darkened or blurred (e.g. bg-black/80 overlay) for login page background."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install and configure next-themes to toggle between light and dark mode.",
+    "Install @phosphor-icons/react for icons.",
+    "Install recharts for the Forecast results and trend charts.",
+    "Use Shadcn UI for standard inputs, tables, dropdowns, and dialogs. Modify the default radii to be sharper (e.g., set --radius to 0.25rem).",
+    "For the BOM tree, use a nested list or a lightweight tree view component, styled with mono font for SKU codes.",
+    "Ensure the AI Insights panel looks distinct, perhaps using a subtly different background (like bg-blue-50 dark:bg-blue-900/20) and a glowing blue top border (2px) to denote 'AI'.",
+    "All numerical values (SKU, Qty, Lead Time) MUST use the mono font (font-mono configured to IBM Plex Mono).",
+    "Always include a data-testid attribute on all buttons, links, inputs, and interactive rows.",
+    "Avoid generic 'Inter' or 'Roboto' - explicitly import IBM Plex Sans and IBM Plex Mono via Google Fonts or standard imports."
+  ]
+}

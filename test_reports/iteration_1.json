@@ -1,0 +1,28 @@
+{
+  "summary": "Comprehensive backend + frontend testing of Manufacturing Raw Material Forecast System. 18/18 pytest tests passed (root, seed/force, KPIs, items, items?item_type=finished, inventory enriched, BOM list, BOM tree recursion through SA-IMPELLER/SA-HOUSING down to raw, demand 24-week, demand POST persistence, suppliers=7, forecast for all 4 methods bom_explosion/moving_average/exp_smoothing/ai_augmented, forecast/latest, ai-insights with EMERGENT_LLM_KEY + claude-sonnet-4-5-20250929, CSV upload kind=items). AI insights returned real Claude content (graceful fallback wired). Frontend: all 7 routes load (Dashboard, Materials, BOM, Demand, Suppliers, Forecast, Import). Dashboard KPI cards + finished-goods line chart + top-materials bar chart + shortage alerts render. Materials table shows 13 rows. BOM explorer shows expandable FG-PUMP-A1 tree. Demand page shows add-form. Suppliers shows 8 rows (incl header). Forecast run produced 10 rows with inspect actions and AI insights panel.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard/Forecast charts", "issues": ["Recharts emits width(-1)/height(-1) console warnings on initial render (cosmetic, charts still render correctly after layout settles)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_rmf_backend.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py is ~625 lines — within limit but approaching the 700-line threshold; consider splitting into routers (items/bom/forecast/ai) before adding more features.",
+    "Forecast doc stored in mongo may grow large; no index on forecasts.created_at — add index for /forecast/latest sort performance at scale.",
+    "upload-csv has no row-limit / size validation; large CSV could exhaust memory (pd.read_csv full file). Add max-size guard.",
+    "ai-insights returns 200 with 'error' key on LLM failure (graceful fallback) — acceptable for demo, but consider distinguishing via status flag for frontend UX.",
+    "explode() recursion depth capped at 6 (good); silently truncates beyond — log a warning if cap hit.",
+    "uses deprecated FastAPI @app.on_event('startup'/'shutdown') — migrate to lifespan handlers in future."
+  ],
+  "updated_files": ["/app/backend/tests/test_rmf_backend.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A — no auth (demo mode)",
+  "seed_data_creation": "Backend auto-seeds on startup; test_seed_force re-seeds idempotently. Test added FG-PUMP-A1 demand period 2099-W01 (qty 99) and item TEST-RM-001 (left in DB).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All endpoints and routes are healthy. Test file /app/backend/tests/test_rmf_backend.py covers full surface and can serve as regression suite. CSV upload test inserts TEST-RM-001 — clean via POST /api/seed?force=true if needed. AI insights endpoint hits real Anthropic via EMERGENT_LLM_KEY (~5-15s). Recharts width-warning is benign."
+}

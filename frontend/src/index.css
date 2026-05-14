@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 218 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 76% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 218 100% 50%;
+    --radius: 0.25rem;
+
+    --chart-1: 218 100% 50%;
+    --chart-2: 152 65% 45%;
+    --chart-3: 38 95% 50%;
+    --chart-4: 4 76% 55%;
+    --chart-5: 200 40% 35%;
+}
+
+.dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 218 100% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 80% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 218 100% 60%;
+
+    --chart-1: 218 100% 60%;
+    --chart-2: 152 65% 50%;
+    --chart-3: 38 95% 55%;
+    --chart-4: 4 80% 58%;
+    --chart-5: 200 50% 60%;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+html,
+body {
+    margin: 0;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family:
+        "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono,
+code,
+pre,
+.tabular-nums {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sharp, industrial focus rings */
+*:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 1px;
+}
+
+/* Subtle grid backdrop for hero areas */
+.grid-bg {
+    background-image:
+        linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+        linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+}
+
+.dark .grid-bg {
+    background-image:
+        linear-gradient(
+            to right,
+            hsl(0 0% 12%) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            hsl(0 0% 12%) 1px,
+            transparent 1px
+        );
+}
+
+/* Industrial scanlines for accent borders */
+.ai-panel {
+    position: relative;
+}
+.ai-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        hsl(var(--accent)),
+        transparent
+    );
+}
+
+/* Table */
+.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+.tbl th {
+    text-align: left;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    padding: 10px 12px;
+    border-bottom: 1px solid hsl(var(--border));
+    background: hsl(var(--muted) / 0.4);
+}
+.tbl td {
+    padding: 10px 12px;
+    border-bottom: 1px solid hsl(var(--border));
+}
+.tbl tbody tr:hover {
+    background: hsl(var(--muted) / 0.5);
+}
+
+/* Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+.fade-up {
+    animation: fadeUp 200ms ease-out both;
+}
+
+/* Status dots */
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+}

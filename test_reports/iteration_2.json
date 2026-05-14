@@ -1,0 +1,34 @@
+{
+  "summary": "Iteration 2: validated new KMI-style net-requirement MRP logic (3-step netting from user's flowchart). Created /app/backend/tests/test_kmi_netting.py with 12 targeted tests covering response shape, Step 1 FG carry-forward netting, Step 2 BOM explosion using BALANCED demand, Step 3 part-level netting (SA-IMPELLER 18 on-hand), balance_to_go totals, recommended_reorder_qty formula change (btg+safety vs old gross), parity with other methods, AI insights, /forecast/latest. All 30 backend tests pass (12 new KMI + 18 existing regression). Frontend Forecast page validated: default method='KMI Balanced · net requirement (recommended)', default horizon=3, default granularity=Monthly. After Run, Balanced FG table renders with FG-PUMP-A1/B2/C3 rows and 3 monthly columns (verified period_0 values 13.5/32.5/9.5 = forecast−on_hand confirming Step 1 in UI). Results table shows Gross req. + Balance to go (blue when >0, green when 0). Inspect chart on SA-IMPELLER shows all 4 lines (Gross required, Balance to go, Projected on-hand, Safety stock). Switching to bom_explosion still works (9 rows).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Forecast — Balanced FG table", "issues": ["Heading reads 'Forecast − (On-hand + Incoming)' even when running non-KMI methods where the table effectively shows gross forecast (no netting). Consider hiding this table or relabeling it when method != kmi_balanced."]},
+      {"screen": "Forecast — Recharts", "issues": ["Initial render emits width(-1)/height(-1) console warnings (cosmetic, pre-existing from iter 1)"]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_kmi_netting.py",
+    "/app/backend/tests/test_rmf_backend.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/test_reports/pytest/kmi_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py forecast endpoint logic (lines 380-481) mixes Step-1/Step-2/Step-3 inline; consider extracting a kmi_net_requirement() helper for testability and to keep run_forecast lean.",
+    "balanced_fg is always returned even for non-KMI methods where it duplicates fg_forecast — fine for UI parity but document this contract or only emit when method==kmi_balanced.",
+    "Non-KMI path computes btg = max(0, -supply + safety) if supply<safety which double-counts safety vs reorder formula gross-on_hand-on_order+safety — works but inconsistent semantics; KMI path is cleaner. Not a bug for this iteration.",
+    "server.py now ~665 lines, still under 700 but trending up — splitting into routers (forecast.py, master_data.py, ai.py) is overdue.",
+    "explode() applies scrap_pct cumulatively at every BOM level (eff_qty propagated down) — correct, but worth a code comment to make intent explicit.",
+    "shortages logic adds an item if shortage_period or total_btg > 0; reorder_qty rounded to integer may understate fractional UoM (paint L, steel KG). Consider math.ceil for procurement quantities."
+  ],
+  "updated_files": ["/app/backend/tests/test_kmi_netting.py"],
+  "success_rate": {"backend": "100% (30/30)", "frontend": "100%"},
+  "test_credentials": "N/A — no auth",
+  "seed_data_creation": "test_kmi_netting reseeds via POST /api/seed?force=true to guarantee FG-PUMP-A1=8, FG-VALVE-B2=14, FG-MOTOR-C3=4, SA-IMPELLER=18 on-hand for deterministic math assertions.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "KMI netting is verified end-to-end. Math invariants checked: cumulative_balanced_fg[p] == max(0, cumulative_gross[p] − initial_supply); SA-IMPELLER gross == sum(balanced_FG-PUMP-A1)*1.02; cumulative part btg[p] == max(0, cumulative_part_gross[p] − part_supply). Both regression suite (test_rmf_backend.py) and KMI suite (test_kmi_netting.py) are stable and idempotent. AI insights endpoint still hits real Claude via EMERGENT_LLM_KEY (~5-15s). The Balanced FG table is shown for all methods on the UI — for non-KMI it shows raw forecast unchanged."
+}
